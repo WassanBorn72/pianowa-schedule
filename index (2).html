@@ -1,0 +1,2397 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="ぴあのわ" />
+  <title>ぴあのわ 実行委員スケジュール</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-sub: #f8fafc;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text: #0f172a;
+      --text-sub: #334155;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-soft: #eff6ff;
+      --primary-border: #93c5fd;
+      --teal: #0f766e;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --warning-border: #f59e0b;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --radius: 14px;
+      --shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.18);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.5;
+      padding-bottom: 88px;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #ffffff;
+      color: var(--text);
+      border-bottom: 2px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .header-top {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 14px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand { min-width: 0; }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .sync-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 1px;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .sync-dot.syncing {
+      background: #f59e0b;
+      animation: pulse 0.9s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hdr-btn {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .hdr-btn:active { background: #e2e8f0; }
+
+    .hdr-btn.me-unset {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .hdr-btn.me-set {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary-dark);
+    }
+
+    .hdr-btn.edit-active {
+      background: #f59e0b;
+      border-color: #d97706;
+      color: #ffffff;
+    }
+
+    .hdr-btn.spinning svg { animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Day Tabs */
+    .day-tabs-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 12px 10px;
+    }
+
+    .day-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .day-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      border-radius: 9px;
+      padding: 8px 6px 7px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .day-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+    }
+
+    .day-tab-label {
+      font-size: 14px;
+      font-weight: 800;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .day-tab-stat {
+      font-size: 11px;
+      font-weight: 600;
+      display: block;
+      margin-top: 2px;
+      opacity: 0.92;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    /* Setup My Name Prompt Banner */
+    .me-prompt-banner {
+      display: none;
+      background: var(--primary-soft);
+      border: 1.5px solid var(--primary-border);
+      color: var(--primary-dark);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .me-prompt-banner.show { display: flex; }
+
+    /* Edit Mode Banner */
+    .edit-banner {
+      display: none;
+      background: var(--warning-soft);
+      border: 1.5px solid var(--warning-border);
+      color: #78350f;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .edit-banner.show { display: flex; }
+
+    /* View Mode Tabs */
+    .view-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: #ffffff;
+      padding: 5px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 10px;
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 4px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .view-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Participant Schedule View */
+    .pub-section {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .pub-section-head {
+      background: #0f766e;
+      color: #ffffff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pub-section-title {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .pub-section-date {
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0.95;
+    }
+
+    .pub-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .pub-table th {
+      background: #f1f5f9;
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 800;
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .pub-table td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 14px;
+      vertical-align: top;
+    }
+
+    .pub-table tr:last-child td { border-bottom: none; }
+    .pub-table tr.is-now td { background: #fef2f2; }
+
+    .pub-time-cell {
+      font-weight: 800;
+      color: #0f766e;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .pub-title-cell {
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .pub-loc-cell {
+      font-weight: 700;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .pub-footnote {
+      padding: 10px 14px;
+      background: #fffbeb;
+      border-top: 1.5px solid #fde68a;
+      color: #78350f;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .pub-info-banner {
+      background: #f0fdfa;
+      border: 1.5px solid #99f6e4;
+      color: #115e59;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gantt-row.is-pub-row .gantt-label-col,
+    .gantt-row.is-pub-row .gantt-lane { background-color: #f0fdfa; }
+
+    /* Color Legend & Category Badges */
+    .color-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .cat-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .cat-badge.cat-ops { background: #dbeafe; color: #1e3a8a; border-color: #93c5fd; }
+    .cat-badge.cat-prep { background: #fef9c3; color: #713f12; border-color: #eab308; }
+    .cat-badge.cat-all { background: #ffe4e6; color: #9f1239; border-color: #fda4af; }
+    .cat-badge.cat-other { background: #f1f5f9; color: #334155; border-color: #94a3b8; }
+    .cat-badge.cat-pub { background: #ccfbf1; color: #0f766e; border-color: #5eead4; }
+
+    /* Member Switcher Card */
+    .member-bar-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .member-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .member-bar-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-sub);
+    }
+
+    .member-select-mini {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      max-width: 190px;
+    }
+
+    .filter-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .filter-strip::-webkit-scrollbar { display: none; }
+
+    .chip {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip.me-chip {
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .toggle-btn {
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text-sub);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .toggle-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    /* Progress Summary Card */
+    .summary-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .summary-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .summary-numbers {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #1d4ed8, #15803d);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Task Cards */
+    .time-group-header {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin: 14px 0 7px 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .time-group-header::after {
+      content: "";
+      flex: 1;
+      height: 1.5px;
+      background: var(--border);
+    }
+
+    .task-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-left: 6px solid var(--accent-stripe, #0f766e);
+      border-radius: var(--radius);
+      padding: 12px 13px;
+      margin-bottom: 9px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .task-card.done {
+      background: #f8fafc;
+      border-left-color: var(--success);
+    }
+
+    .task-card.is-now {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2), var(--shadow);
+    }
+
+    .task-main { flex: 1; min-width: 0; }
+
+    .task-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .time-badge {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .now-badge {
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .done-badge {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #86efac;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .all-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e3a8a;
+      border: 1px solid #93c5fd;
+    }
+
+    .match-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .task-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 3px 0 6px;
+      word-break: break-word;
+    }
+
+    .task-card.done .task-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .task-sub {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .sub-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .assignee-highlight {
+      background: #dbeafe;
+      color: #1e3a8a;
+      padding: 0 5px;
+      border-radius: 5px;
+      font-weight: 800;
+    }
+
+    .role-token {
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      padding: 0 6px;
+      border-radius: 5px;
+      font-weight: 800;
+      display: inline-block;
+    }
+
+    .role-token.matched {
+      background: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+    }
+
+    .role-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+    }
+
+    .picker-section-label {
+      width: 100%;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .picker-section-label:first-child { margin-top: 0; }
+
+    .pick-chip.role-chip {
+      border-color: #c7d2fe;
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .pick-chip.role-chip.selected {
+      background: #4f46e5;
+      border-color: #4f46e5;
+      color: #ffffff;
+    }
+
+    .task-notes {
+      margin-top: 7px;
+      padding: 7px 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 9px;
+      font-size: 13px;
+      color: var(--text-sub);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .task-footer {
+      margin-top: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .card-edit-btn {
+      border: 1.5px solid #d97706;
+      background: #fef3c7;
+      color: #92400e;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* High-Visibility Checkbox */
+    .check-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      border: 2px solid #64748b;
+      background: #ffffff;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: all 0.15s;
+    }
+
+    .check-btn:active { transform: scale(0.92); }
+    .check-btn.checked { background: var(--success); border-color: var(--success); color: #ffffff; }
+    .check-btn.saving { opacity: 0.55; pointer-events: none; }
+
+    /* Gantt View */
+    .gantt-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gantt-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .gantt-shell {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      position: relative;
+    }
+
+    .gantt-inner { position: relative; min-width: 680px; }
+
+    .gantt-header {
+      display: flex;
+      border-bottom: 2px solid var(--border);
+      background: #f1f5f9;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .gantt-label-col {
+      width: 118px;
+      min-width: 118px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      background: #ffffff;
+      border-right: 1.5px solid var(--border);
+      position: sticky;
+      left: 0;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .gantt-header .gantt-label-col { background: #f1f5f9; }
+    .gantt-row.zebra .gantt-label-col,
+    .gantt-row.zebra .gantt-lane { background-color: #f8fafc; }
+    .gantt-row.is-all-row .gantt-label-col,
+    .gantt-row.is-all-row .gantt-lane { background-color: #eff6ff; }
+    .gantt-row.is-me-row .gantt-label-col,
+    .gantt-row.is-me-row .gantt-lane { background-color: #fefce8; }
+
+    .gantt-label-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .gantt-grid-header { flex: 1; position: relative; height: 34px; }
+
+    .gantt-hour-mark {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-left: 1.5px dashed #94a3b8;
+      padding-left: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-sub);
+      line-height: 34px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .gantt-row { display: flex; border-bottom: 1px solid var(--border); }
+    .gantt-row:last-child { border-bottom: none; }
+
+    .gantt-lane {
+      flex: 1;
+      position: relative;
+      min-height: 44px;
+      background-image: linear-gradient(to right, #cbd5e1 1px, transparent 1px);
+    }
+
+    .gantt-bar {
+      position: absolute;
+      height: 30px;
+      border-radius: 7px;
+      padding: 0 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .gantt-bar.done { background: #dcfce7 !important; color: #166534 !important; border: 1px solid #86efac !important; border-left: 4px solid #15803d !important; text-decoration: line-through; }
+
+    .gantt-now-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2.5px;
+      background: #dc2626;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* Floating Add Button */
+    .fab {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 45;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(29, 78, 216, 0.36);
+      cursor: pointer;
+    }
+
+    .fab.show { display: inline-flex; }
+    .fab:active { transform: scale(0.96); }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-sub);
+      font-weight: 600;
+      background: #ffffff;
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .loading-screen {
+      text-align: center;
+      padding: 56px 16px;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3.5px solid #cbd5e1;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      animation: spin 0.8s linear infinite;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+    }
+
+    .modal-sheet {
+      background: #ffffff;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      border-radius: 20px 20px 0 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media (min-width: 640px) {
+      .modal-sheet { border-radius: 18px; }
+    }
+
+    .modal-header {
+      padding: 14px 16px;
+      border-bottom: 1.5px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-title { font-size: 16px; font-weight: 800; color: var(--text); }
+
+    .modal-close {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text-sub);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body { padding: 14px 16px; overflow-y: auto; }
+
+    .modal-footer {
+      padding: 12px 16px;
+      border-top: 1.5px solid var(--border-light);
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      background: #f8fafc;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .field input[type="text"],
+    .field input[type="password"],
+    .field input[type="time"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 14px;
+      color: var(--text);
+      background: #ffffff;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .assignee-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 160px;
+      overflow-y: auto;
+      padding: 9px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      margin-top: 6px;
+    }
+
+    .pick-chip {
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pick-chip.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1.5px solid #fca5a5; margin-right: auto; }
+    .btn-success { background: var(--success); color: #ffffff; }
+    .btn:disabled { opacity: 0.55; pointer-events: none; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 80;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25);
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.error { background: var(--danger); }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-title" id="eventTitle">ぴあのわ 実行委員</div>
+        <div class="sync-meta">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncStatus">読み込み中...</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="hdr-btn" id="meBtn" onclick="openMeModal()">
+          <span id="meBtnLabel">自分の名前を設定</span>
+        </button>
+        <button class="hdr-btn" id="refreshBtn" onclick="refreshData(true)" title="最新データに更新">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>
+          </svg>
+          <span>更新</span>
+        </button>
+        <button class="hdr-btn" id="editModeBtn" onclick="handleEditModeToggle()">
+          <span id="editModeLabel">編集ロック中</span>
+        </button>
+      </div>
+    </div>
+    <div class="day-tabs-wrap">
+      <div class="day-tabs" id="dayTabs"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="me-prompt-banner" id="mePromptBanner">
+      <span>自分の名前を設定すると、自分の予定が先頭に表示されます</span>
+      <button class="btn btn-primary" style="padding:6px 12px;font-size:12px;" onclick="openMeModal()">設定する</button>
+    </div>
+
+    <div class="edit-banner" id="editBanner">
+      <span>編集モードON（追加・編集・削除が可能）</span>
+      <button class="btn btn-secondary" style="padding:5px 11px;font-size:12px;" onclick="lockEditMode()">ロック</button>
+    </div>
+
+    <div class="view-bar">
+      <button class="view-btn active" id="viewBtn-timeline" onclick="setView('timeline')">タスク</button>
+      <button class="view-btn" id="viewBtn-gantt" onclick="setView('gantt')">スケジュール</button>
+      <button class="view-btn" id="viewBtn-public" onclick="setView('public')">本番日程</button>
+    </div>
+
+    <div id="appContent">
+      <div class="loading-screen">
+        <div class="spinner"></div>
+        <div>スケジュールを読み込んでいます...</div>
+      </div>
+    </div>
+  </main>
+
+  <button class="fab" id="addFab" onclick="openTaskModal(null)">＋ タスク追加</button>
+
+  <!-- 自分の名前設定モーダル -->
+  <div class="modal-backdrop" id="meModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">自分の名前を設定</div>
+        <button class="modal-close" onclick="closeModal('meModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 10px;font-size:13px;color:var(--text-sub);">
+          自分の名前を登録しておくと、各画面で自分の予定が先頭に表示され、完了チェック時の記録者にも自動で入ります。
+        </p>
+        <div class="field">
+          <label for="meSelect">実行委員メンバー</label>
+          <select id="meSelect"></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('meModal')">閉じる</button>
+        <button class="btn btn-primary" onclick="saveMyName()">設定する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- パスコード入力モーダル -->
+  <div class="modal-backdrop" id="passcodeModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">編集モードを解除</div>
+        <button class="modal-close" onclick="closeModal('passcodeModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 10px;font-size:13px;color:var(--text-sub);">
+          ※ 完了チェックのON/OFFはロック中でも誰でもワンタップで変更できます。<br>
+          タスクの追加・時間変更・削除を行う場合のみ共通パスコードを入力してください。
+        </p>
+        <div class="field">
+          <label for="passcodeInput">共通パスコード</label>
+          <input type="password" id="passcodeInput" inputmode="numeric" autocomplete="off" placeholder="例: 1234" onkeydown="if(event.key==='Enter') submitPasscode();" />
+          <div id="passcodeError" style="color:var(--danger);font-size:12px;font-weight:700;margin-top:5px;"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('passcodeModal')">キャンセル</button>
+        <button class="btn btn-primary" id="passcodeSubmitBtn" onclick="submitPasscode()">編集モードにする</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- タスク詳細モーダル -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title" id="detailTitle">タスク詳細</div>
+        <button class="modal-close" onclick="closeModal('detailModal')">×</button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+      <div class="modal-footer" id="detailFooter"></div>
+    </div>
+  </div>
+
+  <!-- タスク追加・編集モーダル -->
+  <div class="modal-backdrop" id="taskModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title" id="taskModalTitle">タスクを追加</div>
+        <button class="modal-close" onclick="closeModal('taskModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="fId" />
+        <div class="field">
+          <label for="fDay">日程 *</label>
+          <select id="fDay"></select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="fStart">開始時刻 *</label>
+            <input type="time" id="fStart" required />
+          </div>
+          <div class="field">
+            <label for="fEnd">終了時刻</label>
+            <input type="time" id="fEnd" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="fTitle">タスク名 *</label>
+          <input type="text" id="fTitle" placeholder="例: 開場前待機列の整理" />
+        </div>
+        <div class="field">
+          <label for="fAssignees">担当者（下の「全員」「役割」「個人」をタップして複数選択OK）</label>
+          <input type="text" id="fAssignees" placeholder="例: 全員 / ステージ / 高橋 葵, 音響" oninput="syncAssigneeChipsFromInput()" />
+          <div class="assignee-picker" id="assigneePicker"></div>
+        </div>
+        <div class="field">
+          <label for="fLocation">場所</label>
+          <input type="text" id="fLocation" placeholder="例: メインホール / ロビー" />
+        </div>
+        <div class="field">
+          <label for="fNotes">詳細・備考</label>
+          <textarea id="fNotes" rows="3" placeholder="引き継ぎ事項や注意点など"></textarea>
+        </div>
+        <div class="field">
+          <label for="fCategory">区分（色分け・空欄は自動判定）</label>
+          <select id="fCategory">
+            <option value="">自動判定（タスク内容から自動で色分け）</option>
+            <option value="本番運営">本番運営（青）</option>
+            <option value="準備・片付け">準備・片付け（黄）</option>
+            <option value="全員共通">全員共通（ローズ）</option>
+            <option value="その他">その他（グレー）</option>
+          </select>
+        </div>
+        <div class="field" style="display:flex;align-items:center;gap:8px;">
+          <input type="checkbox" id="fDone" style="width:18px;height:18px;" />
+          <label for="fDone" style="margin:0;color:var(--text);font-size:14px;">完了済みにする</label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger" id="deleteTaskBtn" style="display:none;" onclick="confirmDeleteTask()">削除</button>
+        <button class="btn btn-secondary" onclick="closeModal('taskModal')">キャンセル</button>
+        <button class="btn btn-primary" id="saveTaskBtn" onclick="submitTaskForm()">保存する</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY_ME = 'pianowa_my_name_v3';
+
+    const TASK_CATEGORIES = {
+      '本番運営': { key: '本番運営', label: '本番運営', color: '#2563eb', barBg: '#dbeafe', barText: '#1e3a8a', barBorder: 'border:1px solid #93c5fd;border-left:4px solid #2563eb;', cls: 'cat-ops' },
+      '準備・片付け': { key: '準備・片付け', label: '準備・片付け', color: '#d97706', barBg: '#fef9c3', barText: '#713f12', barBorder: 'border:1px solid #facc15;border-left:4px solid #d97706;', cls: 'cat-prep' },
+      '全員共通': { key: '全員共通', label: '全員共通', color: '#e11d48', barBg: '#ffe4e6', barText: '#9f1239', barBorder: 'border:1px solid #fda4af;border-left:4px solid #e11d48;', cls: 'cat-all' },
+      'その他': { key: 'その他', label: 'その他', color: '#64748b', barBg: '#f1f5f9', barText: '#334155', barBorder: 'border:1px solid #cbd5e1;border-left:4px solid #64748b;', cls: 'cat-other' },
+    };
+    const PREP_KEYWORDS = ['準備', '設営', 'リハーサル', '片付け', '撤収', '追い出し', '忘れ物', 'セッティング', '備品', '確認', '切替', '移動促進', '移動（', 'ムービー撮影'];
+    const OTHER_KEYWORDS = ['登壇', '挨拶', '掛け声', '諸注意', 'お誘い', '遅刻者', '参加不可', '不在', '全力動画'];
+
+    const state = {
+      config: { eventName: 'ぴあのわ', days: ['前日', '1日目', '2日目'], dayDates: {}, refreshSec: 30, hasPasscode: true },
+      members: [],
+      tasks: [],
+      publicSchedule: [],
+      serverTime: '',
+      selectedDay: '前日',
+      view: 'timeline', // 'timeline'(タスク) | 'gantt'(スケジュール) | 'public'(本番日程)
+      timelineMemberFilter: '全員表示',
+      searchQuery: '',
+      onlyUndone: false,
+      myName: localStorage.getItem(STORAGE_KEY_ME) || '',
+      ganttRepeatAllTasks: true,
+      editMode: false,
+      editPasscode: '',
+      isLoading: true,
+      isSyncing: false,
+      inFlightToggles: {},
+      autoRefreshTimer: null,
+      initializedDay: false,
+    };
+
+    function getTaskCategory(task) {
+      if (task && task.category) {
+        if (TASK_CATEGORIES[task.category]) return TASK_CATEGORIES[task.category];
+        if (task.category === '個人担当') return TASK_CATEGORIES['その他'];
+      }
+      var title = String((task && task.title) || '');
+      if (isAllHandsTask(task) || title.indexOf('全体MTG') !== -1) return TASK_CATEGORIES['全員共通'];
+      for (var i = 0; i < OTHER_KEYWORDS.length; i++) {
+        if (title.indexOf(OTHER_KEYWORDS[i]) !== -1) return TASK_CATEGORIES['その他'];
+      }
+      for (var j = 0; j < PREP_KEYWORDS.length; j++) {
+        if (title.indexOf(PREP_KEYWORDS[j]) !== -1) return TASK_CATEGORIES['準備・片付け'];
+      }
+      return TASK_CATEGORIES['本番運営'];
+    }
+
+    function renderColorLegendHtml(includePublic) {
+      var items = [];
+      if (includePublic) items.push({ label: '本番日程', bg: '#0f766e', accent: '#0f766e', solid: true });
+      items.push(
+        { label: '本番運営', bg: '#dbeafe', accent: '#2563eb', solid: false },
+        { label: '準備・片付け', bg: '#fef9c3', accent: '#d97706', solid: false },
+        { label: '全員共通', bg: '#ffe4e6', accent: '#e11d48', solid: false },
+        { label: 'その他', bg: '#f1f5f9', accent: '#64748b', solid: false }
+      );
+      return '<div class="color-legend">' + items.map(function (it) {
+        var dotStyle = it.solid
+          ? ('width:14px;background:' + it.bg + ';')
+          : ('width:14px;background:' + it.bg + ';border:1px solid ' + it.accent + '66;border-left:3.5px solid ' + it.accent + ';');
+        return '<span class="legend-item"><span class="legend-dot" style="' + dotStyle + '"></span>' + it.label + '</span>';
+      }).join('') + '</div>';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, isError) {
+      var el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast show' + (isError ? ' error' : '');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(function () { el.className = 'toast'; }, 2600);
+    }
+
+    function timeToMinutes(t) {
+      if (!t) return null;
+      var m = String(t).match(/^(\d{1,2}):(\d{2})/);
+      return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : null;
+    }
+
+    function getCurrentMinutes() {
+      var now = new Date();
+      return now.getHours() * 60 + now.getMinutes();
+    }
+
+    function parseTokens(raw) {
+      return String(raw || '').split(/[,、\/]/).map(function (s) { return s.trim(); }).filter(Boolean);
+    }
+
+    function getMemberByName(name) {
+      for (var i = 0; i < state.members.length; i++) {
+        if (state.members[i].name === name) return state.members[i];
+      }
+      return null;
+    }
+
+    function getMemberRoles(member) {
+      return member ? parseTokens(member.role) : [];
+    }
+
+    /**
+     * メンバー一覧から役割ごとの人数を集計（複数人いる役割を上位に表示）
+     */
+    function getRoleStats() {
+      var counts = {};
+      var order = [];
+      state.members.forEach(function (m) {
+        getMemberRoles(m).forEach(function (r) {
+          if (!counts[r]) {
+            counts[r] = 0;
+            order.push(r);
+          }
+          counts[r] += 1;
+        });
+      });
+      return order.map(function (r, idx) {
+        return { role: r, count: counts[r], idx: idx };
+      }).sort(function (a, b) {
+        if (b.count !== a.count) return b.count - a.count;
+        return a.idx - b.idx;
+      });
+    }
+
+    function getRoleCountMap() {
+      var map = {};
+      getRoleStats().forEach(function (item) { map[item.role] = item.count; });
+      return map;
+    }
+
+    function isAllHandsTask(task) {
+      var tokens = parseTokens(task.assignees);
+      return tokens.indexOf('全員') !== -1 || tokens.indexOf('全体') !== -1;
+    }
+
+    function hasRoleAssignment(task) {
+      var roleMap = getRoleCountMap();
+      var tokens = parseTokens(task.assignees);
+      for (var i = 0; i < tokens.length; i++) {
+        if (roleMap[tokens[i]]) return true;
+      }
+      return false;
+    }
+
+    function matchTaskForMember(task, memberName) {
+      if (!memberName) return null;
+      var tokens = parseTokens(task.assignees);
+      var surname = memberName.split(/\s+/)[0];
+      for (var i = 0; i < tokens.length; i++) {
+        if (tokens[i] === memberName || (surname.length >= 2 && tokens[i] === surname)) {
+          return '個人担当';
+        }
+      }
+      var member = getMemberByName(memberName);
+      var roles = getMemberRoles(member);
+      for (var j = 0; j < tokens.length; j++) {
+        if (roles.indexOf(tokens[j]) !== -1) {
+          return '役割：' + tokens[j];
+        }
+      }
+      if (isAllHandsTask(task)) return '全員共通';
+      return null;
+    }
+
+    function sortTasks(list) {
+      return list.slice().sort(function (a, b) {
+        var sa = a.start || '99:99';
+        var sb = b.start || '99:99';
+        if (sa !== sb) return sa.localeCompare(sb);
+        var ea = a.end || '99:99';
+        var eb = b.end || '99:99';
+        if (ea !== eb) return ea.localeCompare(eb);
+        return String(a.id).localeCompare(String(b.id));
+      });
+    }
+
+    function applyServerData(data) {
+      if (!data) return;
+      state.config = data.config || state.config;
+      state.members = data.members || [];
+      state.tasks = data.tasks || [];
+      state.publicSchedule = data.publicSchedule || [];
+      state.serverTime = data.serverTime || '';
+      state.isLoading = false;
+
+      if (!state.initializedDay) {
+        state.initializedDay = true;
+        var days = state.config.days || ['前日', '1日目', '2日目'];
+        var matchedDay = null;
+        if (data.serverDate && state.config.dayDates) {
+          for (var i = 0; i < days.length; i++) {
+            if (state.config.dayDates[days[i]] === data.serverDate) {
+              matchedDay = days[i];
+              break;
+            }
+          }
+        }
+        state.selectedDay = matchedDay || days[0];
+      } else if (state.config.days.indexOf(state.selectedDay) === -1) {
+        state.selectedDay = state.config.days[0];
+      }
+
+      document.getElementById('eventTitle').textContent = state.config.eventName + ' 実行委員';
+      updateSyncUI('最終更新 ' + (state.serverTime || '--:--') + '（' + state.config.refreshSec + '秒自動更新）', false);
+      renderAll();
+      scheduleAutoRefresh();
+    }
+
+    function updateSyncUI(text, syncing) {
+      state.isSyncing = syncing;
+      document.getElementById('syncStatus').textContent = text;
+      document.getElementById('syncDot').className = 'sync-dot' + (syncing ? ' syncing' : '');
+      document.getElementById('refreshBtn').className = 'hdr-btn' + (syncing ? ' spinning' : '');
+    }
+
+    function isAnyModalOpen() {
+      return document.querySelectorAll('.modal-backdrop.open').length > 0;
+    }
+
+    function scheduleAutoRefresh() {
+      clearInterval(state.autoRefreshTimer);
+      var intervalMs = Math.max(10, state.config.refreshSec || 30) * 1000;
+      state.autoRefreshTimer = setInterval(function () {
+        if (document.hidden || isAnyModalOpen() || Object.keys(state.inFlightToggles).length > 0) return;
+        refreshData(false);
+      }, intervalMs);
+    }
+
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwgQYUvARRVxmNbC2XHlmj4Ev35Rx3yi3sovDCtcElUjVuVxm8JCe8GmtzUykFa3mKu/exec';
+
+    function callGasApi(action, params, onSuccess, onFailure) {
+      var isGet = (action === 'getAppData');
+      var url = isGet
+        ? GAS_API_URL + '?action=getAppData&_t=' + Date.now()
+        : GAS_API_URL;
+      var opts = isGet
+        ? { method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store', redirect: 'follow' }
+        : {
+            method: 'POST',
+            mode: 'cors',
+            credentials: 'omit',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(Object.assign({ action: action }, params || {}))
+          };
+
+      fetch(url, opts)
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTPエラー (' + res.status + ')');
+          return res.text();
+        })
+        .then(function (text) {
+          var json;
+          try {
+            json = JSON.parse(text);
+          } catch (e) {
+            throw new Error('サーバーの応答形式が不正です（Code.gsの更新・再デプロイが必要です）');
+          }
+          if (!json || json.ok !== true) {
+            throw new Error((json && json.error) || 'サーバーエラーが発生しました');
+          }
+          if (onSuccess) onSuccess(json.data);
+        })
+        .catch(function (err) {
+          if (onFailure) onFailure(err);
+        });
+    }
+
+    function refreshData(manual) {
+      if (state.isSyncing) return;
+      updateSyncUI(manual ? '更新中...' : '自動更新中...', true);
+      callGasApi(
+        'getAppData',
+        null,
+        function (data) {
+          applyServerData(data);
+          if (manual) showToast('最新データに更新しました');
+        },
+        function (err) {
+          updateSyncUI('更新失敗（再試行してください）', false);
+          if (manual || state.tasks.length === 0) showToast('更新に失敗しました: ' + (err.message || err), true);
+        }
+      );
+    }
+
+    /* =====================================================================
+     * レンダリング
+     * ===================================================================== */
+
+    function renderAll() {
+      renderHeaderControls();
+      renderDayTabs();
+      renderViewButtons();
+      if (state.isLoading) return;
+
+      if (state.view === 'timeline') renderTimelineView();
+      else if (state.view === 'public') renderPublicScheduleView();
+      else renderGanttView();
+    }
+
+    function renderHeaderControls() {
+      var meBtn = document.getElementById('meBtn');
+      var meLabel = document.getElementById('meBtnLabel');
+      var promptBanner = document.getElementById('mePromptBanner');
+
+      if (state.myName) {
+        meLabel.textContent = '自分：' + state.myName + '（変更）';
+        meBtn.className = 'hdr-btn me-set';
+        promptBanner.className = 'me-prompt-banner';
+      } else {
+        meLabel.textContent = '自分の名前を設定';
+        meBtn.className = 'hdr-btn me-unset';
+        promptBanner.className = 'me-prompt-banner show';
+      }
+
+      var editBtn = document.getElementById('editModeBtn');
+      var editLabel = document.getElementById('editModeLabel');
+      var banner = document.getElementById('editBanner');
+      var fab = document.getElementById('addFab');
+
+      if (state.editMode) {
+        editBtn.className = 'hdr-btn edit-active';
+        editLabel.textContent = '編集中';
+        banner.className = 'edit-banner show';
+        fab.className = 'fab show';
+      } else {
+        editBtn.className = 'hdr-btn';
+        editLabel.textContent = '編集ロック中';
+        banner.className = 'edit-banner';
+        fab.className = 'fab';
+      }
+    }
+
+    function renderDayTabs() {
+      var days = state.config.days || ['前日', '1日目', '2日目'];
+      document.getElementById('dayTabs').innerHTML = days.map(function (day) {
+        var dayTasks = state.tasks.filter(function (t) { return t.day === day; });
+        var doneCount = dayTasks.filter(function (t) { return t.done; }).length;
+        var active = day === state.selectedDay ? ' active' : '';
+        return '<button class="day-tab' + active + '" onclick="selectDay(\'' + escapeHtml(day) + '\')">'
+          + '<span class="day-tab-label">' + escapeHtml(day) + '</span>'
+          + '<span class="day-tab-stat">' + doneCount + ' / ' + dayTasks.length + ' 完了</span>'
+          + '</button>';
+      }).join('');
+    }
+
+    function renderViewButtons() {
+      ['timeline', 'gantt', 'public'].forEach(function (v) {
+        document.getElementById('viewBtn-' + v).className = 'view-btn' + (state.view === v ? ' active' : '');
+      });
+    }
+
+    function renderSummaryHtml(title, list) {
+      var total = list.length;
+      var done = list.filter(function (t) { return t.done; }).length;
+      var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      return '<div class="summary-card">'
+        + '<div class="summary-top">'
+        + '<span class="summary-title">' + escapeHtml(title) + '</span>'
+        + '<span class="summary-numbers">' + done + ' / ' + total + ' 完了（' + pct + '%）</span>'
+        + '</div>'
+        + '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>'
+        + '</div>';
+    }
+
+    function formatAssigneesHtml(assignees, highlightName) {
+      var tokens = parseTokens(assignees);
+      if (tokens.length === 0) return '未設定';
+      var surname = highlightName ? highlightName.split(/\s+/)[0] : '';
+      var member = highlightName ? getMemberByName(highlightName) : null;
+      var memberRoles = getMemberRoles(member);
+      var roleMap = getRoleCountMap();
+
+      return tokens.map(function (tk) {
+        if (roleMap[tk]) {
+          var isRoleMatch = memberRoles.indexOf(tk) !== -1;
+          return '<span class="role-token' + (isRoleMatch ? ' matched' : '') + '">'
+            + escapeHtml(tk) + ' (' + roleMap[tk] + '名)</span>';
+        }
+        var hit = highlightName && (tk === highlightName || (surname.length >= 2 && tk === surname));
+        return hit ? '<span class="assignee-highlight">' + escapeHtml(tk) + '</span>' : escapeHtml(tk);
+      }).join(' ');
+    }
+
+    function renderTaskCardHtml(task, matchReason, highlightMember) {
+      var cat = getTaskCategory(task);
+      var stripe = task.done ? '#15803d' : cat.color;
+      var nowMin = getCurrentMinutes();
+      var sMin = timeToMinutes(task.start);
+      var eMin = timeToMinutes(task.end);
+      var isNow = !task.done && sMin !== null && eMin !== null && nowMin >= sMin && nowMin < eMin;
+      var isSaving = Boolean(state.inFlightToggles[task.id]);
+      var timeText = task.start ? (task.start + (task.end ? ' 〜 ' + task.end : '')) : '時間未定';
+
+      var catBadgeHtml = '<span class="cat-badge ' + cat.cls + '">' + escapeHtml(cat.label) + '</span>';
+      var matchBadgeHtml = '';
+      if (matchReason && matchReason !== '個人担当' && matchReason !== cat.label) {
+        var isRoleMatch = matchReason.indexOf('役割：') === 0;
+        matchBadgeHtml = '<span class="' + (isRoleMatch ? 'role-badge' : 'match-badge') + '">' + escapeHtml(matchReason) + '</span>';
+      }
+
+      return '<div class="task-card' + (task.done ? ' done' : '') + (isNow ? ' is-now' : '') + '" style="--accent-stripe:' + stripe + ';">'
+        + '<div class="task-main">'
+        + '<div class="task-meta-row">'
+        + '<span class="time-badge">' + escapeHtml(timeText) + '</span>'
+        + (isNow ? '<span class="now-badge">進行中</span>' : '')
+        + (task.done ? '<span class="done-badge">✓ 完了</span>' : '')
+        + catBadgeHtml
+        + matchBadgeHtml
+        + '</div>'
+        + '<div class="task-title">' + escapeHtml(task.title) + '</div>'
+        + '<div class="task-sub">'
+        + '<div><span class="sub-label">担当</span>' + formatAssigneesHtml(task.assignees, highlightMember) + '</div>'
+        + (task.location ? '<div><span class="sub-label">場所</span>' + escapeHtml(task.location) + '</div>' : '')
+        + '</div>'
+        + (task.notes ? '<div class="task-notes">' + escapeHtml(task.notes) + '</div>' : '')
+        + '<div class="task-footer">'
+        + '<span>' + (task.updatedAt ? ('更新: ' + escapeHtml(task.updatedAt) + (task.updatedBy ? ' (' + escapeHtml(task.updatedBy) + ')' : '')) : '') + '</span>'
+        + (state.editMode ? '<button class="card-edit-btn" onclick="openTaskModal(\'' + escapeHtml(task.id) + '\')">編集</button>' : '')
+        + '</div>'
+        + '</div>'
+        + '<button class="check-btn' + (task.done ? ' checked' : '') + (isSaving ? ' saving' : '') + '" '
+        + 'aria-label="完了チェック" onclick="toggleDone(\'' + escapeHtml(task.id) + '\')">'
+        + '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+        + '</button>'
+        + '</div>';
+    }
+
+    function getOrderedMembersForChips() {
+      var list = state.members.slice();
+      if (state.myName) {
+        list.sort(function (a, b) {
+          if (a.name === state.myName) return -1;
+          if (b.name === state.myName) return 1;
+          return 0;
+        });
+      }
+      return list;
+    }
+
+    function renderTimelineView() {
+      var dayTasks = sortTasks(state.tasks.filter(function (t) { return t.day === state.selectedDay; }));
+      var selectedM = state.timelineMemberFilter;
+      var q = state.searchQuery.trim().toLowerCase();
+
+      var orderedMembers = getOrderedMembersForChips();
+      var selectOptions = '<option value="全員表示"' + (selectedM === '全員表示' ? ' selected' : '') + '>全員表示</option>'
+        + orderedMembers.map(function (m) {
+          var sel = selectedM === m.name ? ' selected' : '';
+          var prefix = m.name === state.myName ? '★ ' : '';
+          return '<option value="' + escapeHtml(m.name) + '"' + sel + '>' + prefix + escapeHtml(m.name) + (m.role ? '（' + escapeHtml(m.role) + '）' : '') + '</option>';
+        }).join('');
+
+      var chipsHtml = '<button class="chip' + (selectedM === '全員表示' ? ' active' : '') + '" onclick="setTimelineMember(\'全員表示\')">全員表示</button>';
+      orderedMembers.forEach(function (m) {
+        var isMe = m.name === state.myName;
+        var active = selectedM === m.name ? ' active' : '';
+        var meClass = (isMe && !active) ? ' me-chip' : '';
+        chipsHtml += '<button class="chip' + meClass + active + '" onclick="setTimelineMember(\'' + escapeHtml(m.name) + '\')">'
+          + (isMe ? '★ ' : '') + escapeHtml(m.name) + '</button>';
+      });
+
+      var matchedList = [];
+      dayTasks.forEach(function (t) {
+        var reason = null;
+        if (selectedM !== '全員表示') {
+          reason = matchTaskForMember(t, selectedM);
+          if (!reason) return;
+        }
+        if (state.onlyUndone && t.done) return;
+        if (q) {
+          var hay = (t.title + ' ' + t.assignees + ' ' + t.location + ' ' + t.notes + ' ' + getTaskCategory(t).label).toLowerCase();
+          if (hay.indexOf(q) === -1) return;
+        }
+        matchedList.push({ task: t, reason: reason });
+      });
+
+      var progressBase = selectedM === '全員表示'
+        ? dayTasks
+        : dayTasks.filter(function (t) { return Boolean(matchTaskForMember(t, selectedM)); });
+
+      var html = '<div class="member-bar-card">'
+        + '<div class="member-bar-top">'
+        + '<span class="member-bar-label">メンバー切り替え</span>'
+        + '<select class="member-select-mini" onchange="setTimelineMember(this.value)">' + selectOptions + '</select>'
+        + '</div>'
+        + '<div class="filter-strip">' + chipsHtml + '</div>'
+        + '</div>';
+
+      html += '<div class="search-row">'
+        + '<input class="search-input" type="search" placeholder="タスク・担当者・場所・区分で検索..." value="' + escapeHtml(state.searchQuery) + '" oninput="setSearchQuery(this.value)" />'
+        + '<button class="toggle-btn' + (state.onlyUndone ? ' active' : '') + '" onclick="toggleOnlyUndone()">未完了のみ</button>'
+        + '</div>';
+
+      html += renderSummaryHtml(
+        state.selectedDay + (selectedM === '全員表示' ? ' の全体進捗' : '：' + selectedM + ' の進捗'),
+        progressBase
+      );
+      html += renderColorLegendHtml(false);
+
+      if (matchedList.length === 0) {
+        html += '<div class="empty-state">条件に一致するタスクがありません。</div>';
+      } else {
+        var lastHour = null;
+        matchedList.forEach(function (item) {
+          var t = item.task;
+          var hourLabel = t.start ? (t.start.slice(0, 2) + ':00台') : '時間未定';
+          if (hourLabel !== lastHour) {
+            html += '<div class="time-group-header">' + escapeHtml(hourLabel) + '</div>';
+            lastHour = hourLabel;
+          }
+          html += renderTaskCardHtml(t, item.reason, selectedM === '全員表示' ? state.myName : selectedM);
+        });
+      }
+
+      document.getElementById('appContent').innerHTML = html;
+    }
+
+    function renderGanttView() {
+      var dayTasks = sortTasks(state.tasks.filter(function (t) { return t.day === state.selectedDay; }));
+      var pubDayItems = [];
+      state.publicSchedule.forEach(function (item, idx) {
+        if (item.day === state.selectedDay) {
+          pubDayItems.push({
+            _pubIdx: idx,
+            start: item.start,
+            end: item.end,
+            title: item.title,
+            location: item.location,
+            notes: item.notes,
+            done: false,
+          });
+        }
+      });
+
+      var html = '<div class="gantt-toolbar">'
+        + '<button class="toggle-btn' + (state.ganttRepeatAllTasks ? ' active' : '') + '" style="padding:6px 10px;" onclick="toggleGanttRepeatAll()">'
+        + (state.ganttRepeatAllTasks ? '✓ 全員共通を各行に表示中' : '全員共通を各行に表示') + '</button>'
+        + '<span class="gantt-hint">← 横スクロール・バーをタップで詳細＆チェック</span>'
+        + '</div>';
+      html += renderColorLegendHtml(pubDayItems.length > 0);
+
+      if (dayTasks.length === 0 && pubDayItems.length === 0) {
+        html += '<div class="empty-state">' + escapeHtml(state.selectedDay) + ' のスケジュールがまだありません。</div>';
+        document.getElementById('appContent').innerHTML = html;
+        return;
+      }
+
+      var minM = 9 * 60;
+      var maxM = 18 * 60;
+      dayTasks.concat(pubDayItems).forEach(function (t) {
+        var s = timeToMinutes(t.start);
+        var e = timeToMinutes(t.end);
+        if (s !== null) {
+          if (s < minM) minM = s;
+          if ((e || s + 60) > maxM) maxM = (e || s + 60);
+        }
+      });
+      var startHour = Math.max(0, Math.floor(minM / 60));
+      var endHour = Math.min(24, Math.ceil(maxM / 60));
+      if (endHour <= startHour) endHour = startHour + 6;
+      var pxPerHour = 90;
+      var gridWidth = (endHour - startHour) * pxPerHour;
+
+      var rows = [];
+      if (pubDayItems.length > 0) {
+        rows.push({ label: '本番日程', sub: '参加者向け', tasks: pubDayItems, kind: 'pub' });
+      }
+      var allHandsTasks = dayTasks.filter(function (t) { return isAllHandsTask(t); });
+      if (allHandsTasks.length > 0 && !state.ganttRepeatAllTasks) {
+        rows.push({ label: '全員共通', sub: allHandsTasks.length + '件', tasks: allHandsTasks, kind: 'all' });
+      }
+
+      getOrderedMembersForChips().forEach(function (m) {
+        var list = dayTasks.filter(function (t) {
+          var reason = matchTaskForMember(t, m.name);
+          if (!reason) return false;
+          if (!state.ganttRepeatAllTasks && reason === '全員共通') return false;
+          return true;
+        });
+        rows.push({
+          label: (m.name === state.myName ? '★ ' : '') + m.name,
+          sub: m.role || '',
+          tasks: list,
+          kind: m.name === state.myName ? 'me' : 'normal',
+        });
+      });
+
+      var nowMin = getCurrentMinutes();
+      var nowLeft = ((nowMin - startHour * 60) / 60) * pxPerHour;
+      var showNowLine = nowMin >= startHour * 60 && nowMin <= endHour * 60;
+
+      html += '<div class="gantt-shell"><div class="gantt-inner" style="width:' + (118 + gridWidth) + 'px;">';
+      html += '<div class="gantt-header"><div class="gantt-label-col">メンバー</div>'
+        + '<div class="gantt-grid-header" style="width:' + gridWidth + 'px;">';
+      for (var h = startHour; h < endHour; h++) {
+        html += '<div class="gantt-hour-mark" style="left:' + ((h - startHour) * pxPerHour) + 'px;">' + String(h).padStart(2, '0') + ':00</div>';
+      }
+      html += '</div></div>';
+
+      rows.forEach(function (row, rIdx) {
+        var placed = [];
+        var laneEnds = [];
+        row.tasks.forEach(function (t) {
+          var s = timeToMinutes(t.start);
+          if (s === null) return;
+          var e = timeToMinutes(t.end);
+          if (e === null || e <= s) e = s + 30;
+          var track = 0;
+          while (laneEnds[track] !== undefined && laneEnds[track] > s) track++;
+          laneEnds[track] = e;
+          placed.push({ task: t, s: s, e: e, track: track });
+        });
+
+        var laneHeight = Math.max(1, laneEnds.length) * 36 + 10;
+        var rowCls = 'gantt-row'
+          + (row.kind === 'pub' ? ' is-pub-row'
+            : (row.kind === 'all' ? ' is-all-row'
+              : (row.kind === 'me' ? ' is-me-row'
+                : (rIdx % 2 === 1 ? ' zebra' : ''))));
+
+        html += '<div class="' + rowCls + '">'
+          + '<div class="gantt-label-col">'
+          + '<span>' + escapeHtml(row.label) + '</span>'
+          + (row.sub ? '<span class="gantt-label-sub">' + escapeHtml(row.sub) + '</span>' : '')
+          + '</div>'
+          + '<div class="gantt-lane" style="width:' + gridWidth + 'px;height:' + laneHeight + 'px;background-size:' + pxPerHour + 'px 100%;">';
+
+        if (showNowLine) {
+          html += '<div class="gantt-now-line" style="left:' + nowLeft + 'px;"></div>';
+        }
+
+        placed.forEach(function (item) {
+          var t = item.task;
+          var isPub = row.kind === 'pub';
+          var cat = isPub ? null : getTaskCategory(t);
+          var barBg = isPub ? '#0f766e' : cat.barBg;
+          var barText = isPub ? '#ffffff' : cat.barText;
+          var barBorder = (!isPub && cat.barBorder) ? cat.barBorder : '';
+          var left = ((item.s - startHour * 60) / 60) * pxPerHour;
+          var width = Math.max(52, ((item.e - item.s) / 60) * pxPerHour - 2);
+          var top = 6 + item.track * 36;
+          var clickAttr = isPub
+            ? 'openPublicDetailModal(' + t._pubIdx + ')'
+            : 'openDetailModal(\'' + escapeHtml(t.id) + '\')';
+          html += '<div class="gantt-bar' + (!isPub && t.done ? ' done' : '') + '" '
+            + 'style="left:' + left + 'px;width:' + width + 'px;top:' + top + 'px;background:' + barBg + ';color:' + barText + ';' + barBorder + '" '
+            + 'onclick="' + clickAttr + '">'
+            + (!isPub && t.done ? '✓ ' : '') + escapeHtml(t.title)
+            + '</div>';
+        });
+
+        html += '</div></div>';
+      });
+
+      html += '</div></div>';
+      document.getElementById('appContent').innerHTML = html;
+    }
+
+    function renderPublicScheduleView() {
+      var allItems = state.publicSchedule || [];
+      if (allItems.length === 0) {
+        document.getElementById('appContent').innerHTML = '<div class="empty-state">本番日程がまだ登録されていません。<br>スプレッドシートの「本番日程」タブに記入すると表示されます。</div>';
+        return;
+      }
+
+      var orderedDays = [];
+      (state.config.days || ['前日', '1日目', '2日目']).forEach(function (d) {
+        if (allItems.some(function (it) { return it.day === d; })) orderedDays.push(d);
+      });
+      allItems.forEach(function (it) {
+        if (orderedDays.indexOf(it.day) === -1) orderedDays.push(it.day);
+      });
+
+      var html = '';
+      var nowMin = getCurrentMinutes();
+
+      orderedDays.forEach(function (day) {
+        var items = allItems.filter(function (it) { return it.day === day; }).sort(function (a, b) {
+          return (a.start || '99:99').localeCompare(b.start || '99:99');
+        });
+        if (items.length === 0) return;
+
+        var heading = day === '1日目' ? 'DAY 1（1日目）' : (day === '2日目' ? 'DAY 2（2日目）' : day);
+        var dateLabel = items[0].dateLabel || '';
+        var footnotes = [];
+
+        html += '<div class="pub-section">'
+          + '<div class="pub-section-head">'
+          + '<span class="pub-section-title">' + escapeHtml(heading) + '</span>'
+          + (dateLabel ? '<span class="pub-section-date">' + escapeHtml(dateLabel) + '</span>' : '')
+          + '</div>'
+          + '<table class="pub-table">'
+          + '<thead><tr><th style="width:112px;">時間</th><th>内容</th><th style="width:116px;">場所</th></tr></thead>'
+          + '<tbody>';
+
+        items.forEach(function (it) {
+          var sMin = timeToMinutes(it.start);
+          var eMin = timeToMinutes(it.end);
+          var isNow = sMin !== null && eMin !== null && nowMin >= sMin && nowMin < eMin;
+          var timeStr = it.start ? (it.start + (it.end ? '〜' + it.end : '')) : '';
+          var hasNote = Boolean(it.notes && it.notes.trim());
+          if (hasNote) footnotes.push(it.notes.trim());
+
+          html += '<tr class="' + (isNow ? 'is-now' : '') + '">'
+            + '<td class="pub-time-cell">' + escapeHtml(timeStr) + '</td>'
+            + '<td class="pub-title-cell">' + escapeHtml(it.title)
+            + (hasNote ? '<span style="color:#b45309;margin-left:3px;">※</span>' : '')
+            + (isNow ? '<span class="now-badge" style="margin-left:6px;">進行中</span>' : '')
+            + '</td>'
+            + '<td class="pub-loc-cell">' + escapeHtml(it.location || '') + '</td>'
+            + '</tr>';
+        });
+
+        html += '</tbody></table>';
+        if (footnotes.length > 0) {
+          html += '<div class="pub-footnote">' + footnotes.map(escapeHtml).join('<br>') + '</div>';
+        }
+        html += '</div>';
+      });
+
+      document.getElementById('appContent').innerHTML = html;
+    }
+
+    /* =====================================================================
+     * ユーザー操作
+     * ===================================================================== */
+
+    function selectDay(day) { state.selectedDay = day; renderAll(); }
+    function setView(view) { state.view = view; renderAll(); }
+    function setTimelineMember(name) { state.timelineMemberFilter = name; renderTimelineView(); }
+    function setSearchQuery(val) { state.searchQuery = val; renderTimelineView(); }
+    function toggleOnlyUndone() { state.onlyUndone = !state.onlyUndone; renderTimelineView(); }
+    function toggleGanttRepeatAll() { state.ganttRepeatAllTasks = !state.ganttRepeatAllTasks; renderGanttView(); }
+
+    function findTask(id) {
+      for (var i = 0; i < state.tasks.length; i++) {
+        if (state.tasks[i].id === id) return state.tasks[i];
+      }
+      return null;
+    }
+
+    function toggleDone(taskId) {
+      var task = findTask(taskId);
+      if (!task || state.inFlightToggles[taskId]) return;
+
+      var prevDone = task.done;
+      var nextDone = !prevDone;
+
+      task.done = nextDone;
+      state.inFlightToggles[taskId] = true;
+      renderAll();
+
+      callGasApi(
+        'toggleTaskDone',
+        { taskId: taskId, done: nextDone, actorName: state.myName || '未設定' },
+        function (data) {
+          delete state.inFlightToggles[taskId];
+          applyServerData(data);
+          showToast(nextDone ? '✓ 完了にしました' : '未完了に戻しました');
+        },
+        function (err) {
+          delete state.inFlightToggles[taskId];
+          task.done = prevDone;
+          renderAll();
+          showToast('更新に失敗しました: ' + (err.message || err), true);
+        }
+      );
+    }
+
+    /* =====================================================================
+     * モーダル操作
+     * ===================================================================== */
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function openMeModal() {
+      var html = '<option value="">（未設定）</option>' + state.members.map(function (m) {
+        var sel = m.name === state.myName ? ' selected' : '';
+        return '<option value="' + escapeHtml(m.name) + '"' + sel + '>'
+          + escapeHtml(m.name) + (m.role ? '（' + escapeHtml(m.role) + '）' : '') + '</option>';
+      }).join('');
+      document.getElementById('meSelect').innerHTML = html;
+      openModal('meModal');
+    }
+
+    function saveMyName() {
+      var val = document.getElementById('meSelect').value;
+      state.myName = val;
+      if (val) {
+        localStorage.setItem(STORAGE_KEY_ME, val);
+        showToast(val + ' さんとして設定しました');
+      } else {
+        localStorage.removeItem(STORAGE_KEY_ME);
+        showToast('自分の名前設定を解除しました');
+      }
+      closeModal('meModal');
+      renderAll();
+    }
+
+    function handleEditModeToggle() {
+      if (state.editMode) { lockEditMode(); return; }
+      if (!state.config.hasPasscode) {
+        state.editMode = true;
+        state.editPasscode = '';
+        renderAll();
+        showToast('編集モードをONにしました');
+        return;
+      }
+      document.getElementById('passcodeInput').value = '';
+      document.getElementById('passcodeError').textContent = '';
+      openModal('passcodeModal');
+      setTimeout(function () { document.getElementById('passcodeInput').focus(); }, 100);
+    }
+
+    function lockEditMode() {
+      state.editMode = false;
+      state.editPasscode = '';
+      renderAll();
+      showToast('編集モードをロックしました');
+    }
+
+    function submitPasscode() {
+      var code = document.getElementById('passcodeInput').value.trim();
+      var btn = document.getElementById('passcodeSubmitBtn');
+      var errEl = document.getElementById('passcodeError');
+      if (!code) { errEl.textContent = 'パスコードを入力してください'; return; }
+      btn.disabled = true;
+      btn.textContent = '確認中...';
+      errEl.textContent = '';
+
+      callGasApi(
+        'verifyPasscode',
+        { passcode: code },
+        function (res) {
+          btn.disabled = false;
+          btn.textContent = '編集モードにする';
+          if (res && res.ok) {
+            state.editMode = true;
+            state.editPasscode = code;
+            closeModal('passcodeModal');
+            renderAll();
+            showToast('編集モードをONにしました');
+          } else {
+            errEl.textContent = (res && res.message) || 'パスコードが一致しません';
+          }
+        },
+        function (err) {
+          btn.disabled = false;
+          btn.textContent = '編集モードにする';
+          errEl.textContent = '通信エラー: ' + (err.message || err);
+        }
+      );
+    }
+
+    function openDetailModal(taskId) {
+      var t = findTask(taskId);
+      if (!t) return;
+      var cat = getTaskCategory(t);
+      document.getElementById('detailTitle').textContent = t.title;
+      document.getElementById('detailBody').innerHTML = '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">'
+        + '<span class="time-badge">' + escapeHtml(t.day + ' ' + t.start + (t.end ? '〜' + t.end : '')) + '</span>'
+        + '<span class="cat-badge ' + cat.cls + '">' + escapeHtml(cat.label) + '</span>'
+        + (t.done ? '<span class="done-badge">✓ 完了</span>' : '')
+        + '</div>'
+        + '<div style="font-size:14px;line-height:1.7;color:var(--text);">'
+        + '<div><b>担当者：</b>' + formatAssigneesHtml(t.assignees, state.myName) + '</div>'
+        + '<div><b>場所：</b>' + escapeHtml(t.location || '未設定') + '</div>'
+        + (t.notes ? '<div class="task-notes" style="margin-top:8px;">' + escapeHtml(t.notes) + '</div>' : '')
+        + (t.updatedAt ? '<div style="font-size:12px;color:var(--text-muted);margin-top:10px;">最終更新: ' + escapeHtml(t.updatedAt) + '（' + escapeHtml(t.updatedBy || '未設定') + '）</div>' : '')
+        + '</div>';
+
+      var footerHtml = '';
+      if (state.editMode) {
+        footerHtml += '<button class="btn btn-secondary" style="margin-right:auto;" onclick="closeModal(\'detailModal\');openTaskModal(\'' + escapeHtml(t.id) + '\')">編集</button>';
+      }
+      footerHtml += '<button class="btn ' + (t.done ? 'btn-secondary' : 'btn-success') + '" onclick="closeModal(\'detailModal\');toggleDone(\'' + escapeHtml(t.id) + '\')">'
+        + (t.done ? '未完了に戻す' : '✓ 完了にする') + '</button>';
+      document.getElementById('detailFooter').innerHTML = footerHtml;
+      openModal('detailModal');
+    }
+
+    function openPublicDetailModal(idx) {
+      var item = state.publicSchedule && state.publicSchedule[idx];
+      if (!item) return;
+      document.getElementById('detailTitle').textContent = item.title;
+      document.getElementById('detailBody').innerHTML = '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">'
+        + '<span class="time-badge">' + escapeHtml(item.day + (item.dateLabel ? '（' + item.dateLabel + '）' : '') + ' ' + item.start + (item.end ? '〜' + item.end : '')) + '</span>'
+        + '<span class="cat-badge cat-pub">本番日程</span>'
+        + '</div>'
+        + '<div style="font-size:14px;line-height:1.7;color:var(--text);">'
+        + '<div><b>場所：</b>' + escapeHtml(item.location || '未設定') + '</div>'
+        + (item.notes ? '<div class="task-notes" style="margin-top:8px;">' + escapeHtml(item.notes) + '</div>' : '')
+        + '<div style="font-size:12px;color:var(--text-muted);margin-top:10px;">※ 本番日程の変更はスプレッドシートの「本番日程」タブから編集してください。</div>'
+        + '</div>';
+      document.getElementById('detailFooter').innerHTML = '<button class="btn btn-primary" onclick="closeModal(\'detailModal\')">閉じる</button>';
+      openModal('detailModal');
+    }
+
+    function openTaskModal(taskId) {
+      if (!state.editMode) { handleEditModeToggle(); return; }
+      var task = taskId ? findTask(taskId) : null;
+      document.getElementById('taskModalTitle').textContent = task ? 'タスクを編集' : 'タスクを追加';
+      document.getElementById('fId').value = task ? task.id : '';
+
+      var daySel = document.getElementById('fDay');
+      daySel.innerHTML = (state.config.days || ['前日', '1日目', '2日目']).map(function (d) {
+        return '<option value="' + escapeHtml(d) + '">' + escapeHtml(d) + '</option>';
+      }).join('');
+      daySel.value = task ? task.day : state.selectedDay;
+
+      document.getElementById('fStart').value = task ? (task.start || '09:00') : '09:00';
+      document.getElementById('fEnd').value = task ? (task.end || '') : '10:00';
+      document.getElementById('fTitle').value = task ? task.title : '';
+      document.getElementById('fAssignees').value = task ? task.assignees : '';
+      document.getElementById('fLocation').value = task ? task.location : '';
+      document.getElementById('fNotes').value = task ? task.notes : '';
+      document.getElementById('fCategory').value = task ? (task.category || '') : '';
+      document.getElementById('fDone').checked = task ? Boolean(task.done) : false;
+      document.getElementById('deleteTaskBtn').style.display = task ? 'inline-block' : 'none';
+
+      renderAssigneePicker();
+      openModal('taskModal');
+    }
+
+    function renderAssigneePicker() {
+      var roleStats = getRoleStats();
+      var html = '<div class="picker-section-label">全体</div>'
+        + '<button type="button" class="pick-chip" data-val="全員" onclick="toggleAssigneeChip(this)">全員</button>';
+
+      if (roleStats.length > 0) {
+        html += '<div class="picker-section-label">役割で指定（該当メンバー全員に反映）</div>';
+        roleStats.forEach(function (item) {
+          html += '<button type="button" class="pick-chip role-chip" data-val="' + escapeHtml(item.role) + '" onclick="toggleAssigneeChip(this)">'
+            + escapeHtml(item.role) + ' (' + item.count + ')</button>';
+        });
+      }
+
+      html += '<div class="picker-section-label">個人で指定</div>';
+      getOrderedMembersForChips().forEach(function (m) {
+        html += '<button type="button" class="pick-chip" data-val="' + escapeHtml(m.name) + '" onclick="toggleAssigneeChip(this)">'
+          + escapeHtml(m.name) + '</button>';
+      });
+
+      document.getElementById('assigneePicker').innerHTML = html;
+      syncAssigneeChipsFromInput();
+    }
+
+    function syncAssigneeChipsFromInput() {
+      var selected = parseTokens(document.getElementById('fAssignees').value);
+      document.querySelectorAll('#assigneePicker .pick-chip').forEach(function (btn) {
+        btn.classList.toggle('selected', selected.indexOf(btn.getAttribute('data-val')) !== -1);
+      });
+    }
+
+    function toggleAssigneeChip(btn) {
+      var val = btn.getAttribute('data-val');
+      var list = parseTokens(document.getElementById('fAssignees').value);
+      var idx = list.indexOf(val);
+      if (idx === -1) list.push(val); else list.splice(idx, 1);
+      document.getElementById('fAssignees').value = list.join(', ');
+      syncAssigneeChipsFromInput();
+    }
+
+    function submitTaskForm() {
+      var payload = {
+        id: document.getElementById('fId').value,
+        day: document.getElementById('fDay').value,
+        start: document.getElementById('fStart').value,
+        end: document.getElementById('fEnd').value,
+        title: document.getElementById('fTitle').value.trim(),
+        assignees: document.getElementById('fAssignees').value.trim(),
+        location: document.getElementById('fLocation').value.trim(),
+        notes: document.getElementById('fNotes').value.trim(),
+        category: document.getElementById('fCategory').value.trim(),
+        done: document.getElementById('fDone').checked,
+      };
+
+      if (!payload.start) { showToast('開始時刻を入力してください', true); return; }
+      if (!payload.title) { showToast('タスク名を入力してください', true); return; }
+      if (payload.end && payload.end < payload.start) { showToast('終了時刻は開始時刻以降にしてください', true); return; }
+
+      var btn = document.getElementById('saveTaskBtn');
+      btn.disabled = true;
+      btn.textContent = '保存中...';
+
+      callGasApi(
+        'saveTask',
+        { payload: payload, passcode: state.editPasscode, actorName: state.myName || '未設定' },
+        function (data) {
+          btn.disabled = false;
+          btn.textContent = '保存する';
+          closeModal('taskModal');
+          state.selectedDay = payload.day;
+          applyServerData(data);
+          showToast(payload.id ? 'タスクを更新しました' : 'タスクを追加しました');
+        },
+        function (err) {
+          btn.disabled = false;
+          btn.textContent = '保存する';
+          showToast('保存に失敗しました: ' + (err.message || err), true);
+        }
+      );
+    }
+
+    function confirmDeleteTask() {
+      var id = document.getElementById('fId').value;
+      var title = document.getElementById('fTitle').value;
+      if (!id) return;
+      if (!window.confirm('「' + title + '」を削除しますか？\n（削除前の内容は「変更履歴」シートに残ります）')) return;
+
+      var btn = document.getElementById('deleteTaskBtn');
+      btn.disabled = true;
+      btn.textContent = '削除中...';
+
+      callGasApi(
+        'deleteTask',
+        { taskId: id, passcode: state.editPasscode, actorName: state.myName || '未設定' },
+        function (data) {
+          btn.disabled = false;
+          btn.textContent = '削除';
+          closeModal('taskModal');
+          applyServerData(data);
+          showToast('タスクを削除しました');
+        },
+        function (err) {
+          btn.disabled = false;
+          btn.textContent = '削除';
+          showToast('削除に失敗しました: ' + (err.message || err), true);
+        }
+      );
+    }
+
+    document.querySelectorAll('.modal-backdrop').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        if (e.target === el) el.classList.remove('open');
+      });
+    });
+
+    refreshData(false);
+  </script>
+</body>
+</html>
